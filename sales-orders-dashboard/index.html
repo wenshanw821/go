@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Orders Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <div>
+          <h1>Sales Orders Dashboard</h1>
+          <p>
+            Central view of business sales orders, pipeline status, and revenue
+            performance.
+          </p>
+        </div>
+        <button id="resetFilters" class="secondary-button" type="button">
+          Reset Filters
+        </button>
+      </header>
+
+      <section class="controls" aria-label="Dashboard Filters">
+        <label>
+          Search
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Order ID, customer, or sales rep"
+          />
+        </label>
+
+        <label>
+          Status
+          <select id="statusFilter">
+            <option value="All">All</option>
+          </select>
+        </label>
+
+        <label>
+          Region
+          <select id="regionFilter">
+            <option value="All">All</option>
+          </select>
+        </label>
+
+        <label>
+          From
+          <input id="startDateFilter" type="date" />
+        </label>
+
+        <label>
+          To
+          <input id="endDateFilter" type="date" />
+        </label>
+      </section>
+
+      <section class="kpi-grid" aria-label="Sales KPI Overview">
+        <article class="kpi-card">
+          <h2>Total Revenue</h2>
+          <p id="kpiRevenue">$0</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Total Orders</h2>
+          <p id="kpiOrders">0</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Average Order Value</h2>
+          <p id="kpiAov">$0</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Fulfillment Rate</h2>
+          <p id="kpiFulfillment">0%</p>
+        </article>
+      </section>
+
+      <section class="insight-card" aria-label="Revenue by Region">
+        <div class="insight-header">
+          <h2>Revenue by Region</h2>
+          <p id="chartSubtitle">Based on currently filtered orders</p>
+        </div>
+        <div id="regionBars" class="region-bars"></div>
+      </section>
+
+      <section class="table-card" aria-label="Sales Orders Table">
+        <div class="table-header">
+          <h2>Orders</h2>
+          <p id="resultCount">0 results</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><button data-sort="orderId" type="button">Order ID</button></th>
+                <th><button data-sort="orderDate" type="button">Date</button></th>
+                <th><button data-sort="customer" type="button">Customer</button></th>
+                <th><button data-sort="region" type="button">Region</button></th>
+                <th><button data-sort="salesRep" type="button">Sales Rep</button></th>
+                <th><button data-sort="status" type="button">Status</button></th>
+                <th><button data-sort="channel" type="button">Channel</button></th>
+                <th><button data-sort="amount" type="button">Amount</button></th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
